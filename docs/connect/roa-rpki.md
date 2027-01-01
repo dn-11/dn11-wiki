@@ -240,7 +240,7 @@ protocol rpki DN11_RPKI {
         transport ssh {
                 user "rpki";
                 bird private key "/etc/bird.d/private.pem";
-                remote public key "/etc/bird.d/rpki_public.pem";
+                remote public key "/etc/bird.d/known_host";
         };
 }
 ```
@@ -251,7 +251,7 @@ protocol rpki DN11_RPKI {
 
 bird 会要求你提供自己的 private key （第 14 行）和对端的 public key（第 15 行）。
 
-需要指出的是，此处的 public key 文件格式实际上是 `.ssh/authorized_keys` 的格式，即列出对端地址和其公钥指纹，如：
+需要指出的是，此处的 public key 文件格式实际上是 `.ssh/known_hosts` 的格式，即列出对端地址和其公钥指纹，如：
 
 ```plain
 [172.16.20.1]:8282 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHA0ySnKyMp69ia5dTG2gCnexgzLauLl2hLdeifKkGNM
